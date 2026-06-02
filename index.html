@@ -3,57 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Algorithm Explorer · Learn algorithms by watching them run</title>
-  <meta name="description" content="An interactive playground that randomly teaches you an algorithm — what it is, how it works, animated visualizations, code, and real-world use cases." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>villelothen · projects</title>
+  <meta name="description" content="Project hub — small interactive web experiments." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <style>
+    :root {
+      --bg: #0e1117; --bg-elev: #161b25; --border: #262d3d;
+      --text: #e7ecf5; --text-dim: #9aa6bd; --accent: #6c8cff; --accent-2: #8aa2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 70% -10%, #1b2236, var(--bg));
+      color: var(--text); display: grid; place-items: center; padding: 28px;
+    }
+    .wrap { width: 100%; max-width: 760px; }
+    header { margin-bottom: 28px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 8px; letter-spacing: -0.02em; }
+    .sub { color: var(--text-dim); font-size: 16px; margin: 0; }
+    .grid { display: grid; gap: 16px; }
+    .card {
+      display: flex; align-items: center; gap: 18px; text-decoration: none; color: inherit;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px 24px;
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent);
+      box-shadow: 0 14px 36px rgba(76,108,255,.22); }
+    .card-icon {
+      font-size: 40px; width: 70px; height: 70px; flex-shrink: 0;
+      display: grid; place-items: center; border-radius: 16px;
+      background: #1c2230; border: 1px solid var(--border);
+    }
+    .card h2 { margin: 0 0 4px; font-size: 21px; }
+    .card p { margin: 0; color: var(--text-dim); font-size: 14.5px; }
+    .arrow { margin-left: auto; color: var(--accent-2); font-size: 24px; }
+    footer { margin-top: 30px; color: var(--text-dim); font-size: 13px; }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header>
+      <h1>Projects</h1>
+      <p class="sub">Small interactive web experiments.</p>
+    </header>
 
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">🧠</span>
-      <div>
-        <h1>Algorithm Explorer</h1>
-        <p class="tagline">Learn an algorithm by watching it run.</p>
-      </div>
+    <div class="grid">
+      <a class="card" href="./algorithm-explorer/">
+        <span class="card-icon" aria-hidden="true">🧠</span>
+        <span>
+          <h2>Algorithm Explorer</h2>
+          <p>Get a random algorithm and learn it by watching it run — explanation, animation, code &amp; real-world use cases.</p>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
     </div>
-    <div class="topbar-actions">
-      <button id="surpriseBtn" class="btn btn-primary" type="button">
-        🎲 Surprise me
-      </button>
-      <button id="themeBtn" class="btn btn-ghost" type="button" title="Toggle light / dark">
-        <span class="theme-icon">🌙</span>
-      </button>
-    </div>
-  </header>
 
-  <div class="layout">
-    <!-- Sidebar -->
-    <aside class="sidebar" aria-label="Algorithm catalog">
-      <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Search algorithms…" aria-label="Search algorithms" autocomplete="off" />
-      </div>
-      <div id="categoryFilters" class="chips" role="group" aria-label="Filter by category"></div>
-      <nav id="algoList" class="algo-list" aria-label="Algorithm list"></nav>
-    </aside>
-
-    <!-- Main panel -->
-    <main id="main" class="content">
-      <article id="algoPanel" class="panel" aria-live="polite">
-        <!-- Filled by JS -->
-      </article>
-    </main>
+    <footer>Built with vanilla HTML, CSS &amp; JS · hosted on GitHub Pages.</footer>
   </div>
-
-  <footer class="footer">
-    <span>Built for curious minds · pick a card, hit play, and watch the logic unfold.</span>
-  </footer>
-
-  <script src="algorithms.js"></script>
-  <script src="visualizers.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithm Explorer · Learn algorithms by watching them run</title>
+  <meta name="description" content="An interactive playground that randomly teaches you an algorithm — what it is, how it works, animated visualizations, code, and real-world use cases." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🧠</span>
+      <div>
+        <h1>Algorithm Explorer</h1>
+        <p class="tagline">Learn an algorithm by watching it run.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="surpriseBtn" class="btn btn-primary" type="button">
+        🎲 Surprise me
+      </button>
+      <button id="themeBtn" class="btn btn-ghost" type="button" title="Toggle light / dark">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Algorithm catalog">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search algorithms…" aria-label="Search algorithms" autocomplete="off" />
+      </div>
+      <div id="categoryFilters" class="chips" role="group" aria-label="Filter by category"></div>
+      <nav id="algoList" class="algo-list" aria-label="Algorithm list"></nav>
+    </aside>
+
+    <!-- Main panel -->
+    <main id="main" class="content">
+      <article id="algoPanel" class="panel" aria-live="polite">
+        <!-- Filled by JS -->
+      </article>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Built for curious minds · pick a card, hit play, and watch the logic unfold.</span>
+  </footer>
+
+  <script src="algorithms.js"></script>
+  <script src="visualizers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
